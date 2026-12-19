@@ -1,1 +1,127 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>B.L. Salon</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101010;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px 18px;text-align:center;
+ background:#1b1b1b;border-bottom:2px solid #c9a44c;
+}
+.logo{font-size:34px;color:#d7b45a;font-weight:bold}
+header p{color:#ddd;margin:8px 0 0}
+.hero{padding:35px 20px;text-align:center}
+.hero h1{color:#e5c16b;font-size:30px}
+.hero p{color:#ccc;line-height:1.6}
+.btn{
+ display:inline-block;background:#d7b45a;color:#111;
+ padding:13px 22px;border:0;border-radius:7px;
+ font-weight:bold;text-decoration:none;cursor:pointer;
+}
+h2{text-align:center;color:#e5c16b}
+.services{padding:15px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.service{
+ background:#202020;padding:22px 8px;text-align:center;
+ border:1px solid #554522;border-radius:10px;
+}
+.service span{font-size:28px}
+.service h3{font-size:16px;margin-bottom:5px}
+.service p{color:#d7b45a;margin:5px}
+.booking{padding:20px}
+input,select{
+ width:100%;padding:13px;margin:8px 0;
+ border-radius:6px;border:1px solid #777;
+ background:#222;color:white;font-size:16px;
+}
+.booking button{width:100%;margin-top:10px}
+footer{
+ text-align:center;padding:25px;color:#aaa;
+ background:#1b1b1b;margin-top:25px
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">B.L. SALON</div>
+ <p>Look Good • Feel Good</p>
+</header>
+
+<section class="hero">
+ <h1>Welcome to B.L. Salon</h1>
+ <p>आपकी खूबसूरती और स्टाइल का नया पता।<br>
+ अपनी पसंद की सर्विस बुक करें।</p>
+ <a href="#booking" class="btn">Book Appointment</a>
+</section>
+
+<h2>Our Services</h2>
+<section class="services">
+ <div class="service">
+  <span>✂️</span><h3>Hair Cutting</h3>
+  <p>Price: ₹80</p>
+ </div>
+ <div class="service">
+  <span>🪒</span><h3>Shaving</h3>
+  <p>Price: ₹60</p>
+ </div>
+ <div class="service">
+  <span>💆</span><h3>Facial</h3>
+  <p>Contact for price</p>
+ </div>
+ <div class="service">
+  <span>🧔</span><h3>Beard Styling</h3>
+  <p>Contact for price</p>
+ </div>
+</section>
+
+<section class="booking" id="booking">
+ <h2>Book Your Appointment</h2>
+ <form id="bookingForm">
+  <input id="name" placeholder="अपना नाम लिखें" required>
+  <input id="phone" type="tel" placeholder="मोबाइल नंबर" required>
+  <select id="service" required>
+   <option value="">सर्विस चुनें</option>
+   <option>Hair Cutting</option>
+   <option>Shaving</option>
+   <option>Facial</option>
+   <option>Beard Styling</option>
+  </select>
+  <input id="date" type="date" required>
+  <button class="btn" type="submit">WhatsApp पर बुक करें</button>
+ </form>
+</section>
+
+<footer>
+ <h3>B.L. SALON</h3>
+ <p>Thank You for Visiting Us ❤️</p>
+ <p>© 2026 B.L. Salon</p>
+</footer>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const name=document.getElementById("name").value;
+ const phone=document.getElementById("phone").value;
+ const service=document.getElementById("service").value;
+ const date=document.getElementById("date").value;
+ const message=`Hello B.L. Salon! Booking Request:
+Name: ${name}
+Mobile: ${phone}
+Service: ${service}
+Date: ${date}`;
+ const salonNumber="91XXXXXXXXXX";
+ window.open("https://wa.me/"+salonNumber+"?text="+encodeURIComponent(message),"_blank");
+});
+</script>
+
+</body>
+</html>
+
